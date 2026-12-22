@@ -770,60 +770,364 @@ select {
   }
 }
 
-:root {
-  --primary: #9b3f13;
-  --dark: #592912;
-  --background: #fff8ec;
-  --ink: #462d1e;
-  --surface: #ffe8ce;
-  --muted: #775746;
-  --button-text: #fff;
-}
-
-.friendly {
-  --button-radius: 7px;
-  --image-radius: 32px 32px 8px 32px;
-  --card-radius: 18px;
-  --card-bg: #fffdf7;
-  --icon-radius: 50%;
-}
-.friendly-hero {
-  background: #ffe2bf;
-}
-.friendly-hero .hero-inner {
-  gap: 3.5rem;
-}
-.friendly-hero .photo {
-  box-shadow: 12px 12px 0 #ca6a2d;
-  margin-right: 12px;
-  margin-bottom: 12px;
-}
-.friendly-hero h1 {
-  font-size: clamp(2.8rem, 5.9vw, 6rem);
-  color: #592912;
-}
-.pickup-flow {
+/* Blocos auxiliares de estrutura (cada tema os personaliza abaixo) */
+.info-stack,
+.pickup-flow,
+.clinical-list {
   display: grid;
   gap: 1rem;
 }
-.pickup-flow > div {
-  background: #ffe8ce;
-  border-left: 5px solid #9b3f13;
-  padding: 1.2rem 1.6rem;
-  border-radius: 0 14px 14px 0;
+.info-stack > div,
+.pickup-flow > div,
+.clinical-list > div {
+  padding: 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 17%, transparent);
+  border-radius: var(--card-radius, 14px);
+  background: var(--card-bg, var(--background));
 }
-.pickup-flow h3 {
-  margin-bottom: 0.4rem;
+.info-stack p,
+.pickup-flow p,
+.clinical-list p {
+  margin-top: 0.5rem;
+  color: var(--muted);
 }
-.pickup-flow p {
-  margin-bottom: 0;
+.editorial {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  gap: 1.7rem;
 }
-.friendly .offer-card {
-  border-radius: 18px;
-  border-color: #e8cbb0;
+.editorial .section-heading {
+  margin: 0;
+}
+.editorial p {
+  max-width: 65ch;
 }
 @media (max-width: 700px) {
-  .friendly-hero .hero-inner {
-    gap: 2rem;
+  .editorial {
+    grid-template-columns: 1fr;
+  }
+}
+
+footer .btn.btn-secondary {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+  box-shadow: none;
+}
+footer .btn.btn-secondary:hover {
+  background: transparent;
+  color: inherit;
+  transform: none;
+  text-decoration: underline;
+}
+
+/* Menu do celular: abre com mola a partir do botão e os links entram em cascata;
+   o link atual vira uma pílula (mesmo recurso de "rótulo que se expande" do app de orçamentos). */
+@media (max-width: 700px) {
+  nav {
+    --mola: cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.94);
+    transform-origin: top right;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease-in,
+      visibility 0s;
+  }
+  nav.open {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s ease,
+      transform 0.45s var(--mola),
+      visibility 0s;
+  }
+  nav a {
+    border-bottom: 0;
+    border-radius: 999px;
+    padding: 0.7rem 1rem;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      background-color 0.25s ease;
+  }
+  nav.open a {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s ease calc(var(--i, 0) * 55ms + 80ms),
+      transform 0.45s var(--mola) calc(var(--i, 0) * 55ms + 80ms),
+      background-color 0.25s ease;
+  }
+  nav a:nth-child(2) { --i: 1; }
+  nav a:nth-child(3) { --i: 2; }
+  nav a:nth-child(4) { --i: 3; }
+  nav a:nth-child(5) { --i: 4; }
+  nav a:nth-child(6) { --i: 5; }
+  nav a[aria-current="page"] {
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+  nav a:active {
+    transform: scale(0.97);
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  nav,
+  nav.open,
+  nav a,
+  nav.open a {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Amigo Cão — banho, tosa e tele-busca: creme, tangerina e marinho.
+   Assinatura: rota pontilhada da tele-busca e cartões adesivo com sombra sólida. */
+:root {
+  --primary: #f4871f;
+  --dark: #1d2742;
+  --background: #fff6e6;
+  --ink: #1d2742;
+  --surface: #cfe6f7;
+  --muted: #475070;
+  --button-text: #1d2742;
+}
+.friendly {
+  --button-radius: 999px;
+  --image-radius: 58% 42% 52% 48% / 50% 54% 46% 50%;
+  --card-radius: 28px;
+  --icon-radius: 50%;
+  --footer-bg: #1d2742;
+  --card-bg: #fff;
+}
+.friendly h1,
+.friendly h2,
+.friendly h3,
+.friendly .brand strong {
+  font-family: var(--serif), "Trebuchet MS", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.friendly h1 {
+  font-size: clamp(3rem, 6.8vw, 6rem);
+  line-height: 1;
+  max-width: 11ch;
+}
+.friendly h2 {
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+}
+.friendly h3 {
+  font-size: 1.4rem;
+}
+.friendly .eyebrow {
+  display: inline-block;
+  background: var(--primary);
+  color: var(--ink);
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 0.95rem;
+}
+.friendly .btn {
+  font-weight: 800;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.friendly .btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+  filter: none;
+}
+.friendly .btn-secondary {
+  background: #fff;
+}
+.friendly .text-link {
+  color: var(--ink);
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 3px;
+}
+.friendly .demo-notice {
+  background: #11182c;
+}
+
+.friendly header {
+  background: var(--background);
+  border-bottom: 3px solid var(--ink);
+}
+.friendly .brand-mark {
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--serif);
+}
+.friendly nav a {
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  border: 2px solid transparent;
+}
+.friendly nav a[aria-current="page"],
+.friendly nav a:hover {
+  border-color: var(--ink);
+  background: #fff;
+}
+
+/* Hero: foto em forma orgânica com anel tracejado */
+.friendly-hero {
+  background: var(--background);
+}
+.friendly-hero .hero-description {
+  color: var(--ink);
+}
+.friendly-hero .photo {
+  border: 4px solid var(--ink);
+  box-shadow: 14px 14px 0 var(--primary);
+  margin: 0 14px 14px 0;
+}
+.friendly-hero .hero-inner::after {
+  content: "";
+  position: absolute;
+  inset: auto;
+  width: 0;
+  height: 0;
+}
+.friendly-hero .photo figcaption {
+  border-radius: 0 0 40px 40px;
+}
+
+/* Tele-busca: rota pontilhada */
+.pickup-flow {
+  position: relative;
+  gap: 2rem;
+  counter-reset: parada;
+  padding-left: 3.4rem;
+}
+.pickup-flow::before {
+  content: "";
+  position: absolute;
+  left: 1.25rem;
+  top: 1.6rem;
+  bottom: 1.6rem;
+  border-left: 4px dotted var(--ink);
+}
+.pickup-flow > div {
+  position: relative;
+  counter-increment: parada;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.pickup-flow > div::before {
+  content: counter(parada);
+  position: absolute;
+  left: -3.4rem;
+  top: 0.8rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid var(--ink);
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+/* Serviços como adesivos */
+.friendly .offer-card {
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.friendly .offer-card:nth-child(odd) {
+  background: #fff;
+}
+.friendly .offer-card:nth-child(even) {
+  background: #fff1d6;
+}
+.friendly .offer-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.friendly .offer-icon {
+  background: var(--primary);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+.friendly .offer-card .tag {
+  color: var(--ink);
+  background: var(--surface);
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+}
+
+.friendly .features {
+  background: var(--surface);
+  border-block: 3px solid var(--ink);
+}
+.friendly .feature-grid > div {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  padding: 1.2rem 1.3rem;
+}
+.friendly .contact-panel {
+  background: #f4871f;
+  --muted: #1d2742;
+  --primary: #1d2742;
+  --button-text: #fff;
+  border-top: 3px solid var(--ink);
+}
+.friendly .contact-panel .btn {
+  box-shadow: 3px 3px 0 #fff;
+}
+.friendly .contact-panel .btn-secondary {
+  color: var(--ink);
+}
+.friendly summary {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+.friendly details {
+  border-bottom: 3px dotted var(--ink);
+}
+.friendly footer {
+  border-top: 3px solid var(--ink);
+}
+.friendly .float {
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+@media (max-width: 700px) {
+  .friendly h1 {
+    font-size: clamp(2.8rem, 13vw, 4rem);
+  }
+  .friendly-hero .photo {
+    box-shadow: 8px 8px 0 var(--primary);
+    margin: 0 8px 8px 0;
+  }
+  .pickup-flow {
+    padding-left: 3rem;
+  }
+  .pickup-flow > div::before {
+    left: -3rem;
   }
 }
