@@ -24,19 +24,19 @@ A suíte tests.mjs foi executada em Chromium (Playwright) contra https://porcher
 
 Execução: BASE_URL=https://porcherm.github.io BASE_PATH=/amigo-cao npm test (com o tests.mjs do próprio repositório). BASE_PATH informa o subcaminho em que o Pages hospeda o site; sem a variável, o teste continua usando a raiz (localhost:3000), o que foi reconferido no agropet-ritter com build e npm start locais.
 
-## Lighthouse no GitHub Pages — 21/12/2026
+## Lighthouse no GitHub Pages — 21/12/2026 (versão 1.1.1)
 
-Lighthouse 13.9.1, Chromium 1260 em modo headless, contra https://porcherm.github.io/amigo-cao/ (uma execução por perfil; mobile com a simulação padrão e desktop com --preset=desktop). Medidas em máquina local Windows, sem controle de carga: as notas de desempenho variam entre execuções.
+Lighthouse 13.9.1, Chromium 1260 em modo headless, contra https://porcherm.github.io/amigo-cao/, depois das correções de acessibilidade (uma execução por perfil; mobile com a simulação padrão e desktop com --preset=desktop). Medidas em máquina local Windows, sem controle de carga: as notas de desempenho variam entre execuções.
 
 | Perfil | Desempenho | Acessibilidade | Boas práticas | SEO | LCP | CLS | TBT |
 |---|---:|---:|---:|---:|---|---|---|
-| Mobile | 100 | 100 | 100 | 63 | 1.4 s | 0 | 80 ms |
+| Mobile | 100 | 100 | 100 | 63 | 1.4 s | 0 | 60 ms |
 | Desktop | 100 | 100 | 100 | 63 | 0.3 s | 0 | 0 ms |
 
-- **SEO 63: esperado.** A única auditoria de SEO reprovada é "Page is blocked from indexing" (is-crawlable), consequência intencional do modo demonstração (noindex/nofollow e robots com bloqueio geral). Com a versão oficial, NEXT_PUBLIC_DEMO=false e domínio HTTPS autorizado, essa auditoria deve deixar de reprovar; isso não foi testado.
-- Em todos os projetos, o Lighthouse sinaliza o link da marca (aria-label "Nome - Início" sem conter o texto visível) em "label-content-name-mismatch". Sem impacto na nota; ajuste recomendado: incluir o texto visível no início do aria-label.
+- **Acessibilidade:** já era 100 antes das correções; a versão 1.1.1 apenas removeu a divergência entre o nome acessível do link da marca e o texto visível (auditoria sem peso na nota).
+- **SEO 63: esperado.** A única auditoria de SEO reprovada é "Page is blocked from indexing" (is-crawlable), consequência intencional do modo demonstração (noindex/nofollow e robots com bloqueio geral). Com a versão oficial (NEXT_PUBLIC_DEMO=false e domínio HTTPS autorizado), essa auditoria deve deixar de reprovar; isso não foi testado.
 - Oportunidades de desempenho informativas, comuns ao lote: tempo de cache dos arquivos (definido pelo GitHub Pages), JavaScript não usado/legado, CSS bloqueando renderização e descoberta da imagem principal (LCP).
-- Na primeira execução (mobile) o desempenho foi 89 com TBT de 430 ms, acompanhado do aviso de CPU lenta do Lighthouse; a repetição, sem aviso, resultou em 100. Valem os números da repetição. A primeira execução reflete a máquina de teste, não o site.
+- Nenhuma auditoria de acessibilidade automática reprovada nesta execução e nenhum aviso de execução do Lighthouse.
 
 Lighthouse é auditoria automatizada: não substitui revisão manual de acessibilidade (teclado, leitor de tela), conformidade WCAG completa nem revisão visual.
 
