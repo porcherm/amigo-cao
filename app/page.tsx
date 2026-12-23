@@ -48,6 +48,23 @@ export default function Home() {
         </div>
       </section>
       <OfferGrid title="Cuidado de amigo, de verdade" />
+      <section className="section friendly-promise">
+        <div className="wrap split-story">
+          <div>
+            <p className="eyebrow">Jeito Amigo Cão</p>
+            <h2>Seu pet cuidado. Sua rotina mais leve.</h2>
+            <p>
+              Do banho e da tosa à possibilidade de tele-busca, converse com a
+              equipe para encontrar a opção mais prática para vocês dois.
+            </p>
+          </div>
+          <div className="info-stack">
+            <div><h3>Você explica</h3><p>Conte o que seu pet precisa neste momento.</p></div>
+            <div><h3>A equipe orienta</h3><p>Confirme serviço, horário e logística.</p></div>
+            <div><h3>Vocês combinam</h3><p>O atendimento só é confirmado diretamente com a loja.</p></div>
+          </div>
+        </div>
+      </section>
       <Features />
       <FAQ />
       <ContactPanel />
