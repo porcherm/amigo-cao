@@ -29,3 +29,7 @@ Tema exclusivo **friendly**. Direção artística proposta: cor principal #9b3f1
 ## Limites
 
 Sem integração de agenda, pagamento, e-commerce, analytics, login ou backend. Não é uma página já aprovada pela marca. A ausência de site próprio é indício de oportunidade, não prova absoluta.
+
+## Interações visuais
+
+HeroCopy usa Car do Lucide (carro da tele-busca). Em app/globals.css, os estados de foco, toque e mouse acionam os gestos. A FAQ usa details nativo. Os efeitos só rodam com prefers-reduced-motion: no-preference.

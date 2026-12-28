@@ -32,3 +32,7 @@
 - Contato externo condicionado à confirmação em demonstração; SEO bloqueado.
 - Imagens ilustrativas geradas para este projeto; nenhum ativo oficial reproduzido.
 - Documentação de arquitetura, negócio, manutenção, implantação e aprovações.
+
+## Interações visuais
+
+Adicionados gestos em CSS (carro da tele-busca), resposta dos cartões e entrada das respostas da FAQ. A exportação local out/ fica fora do Git.

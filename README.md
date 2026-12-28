@@ -64,3 +64,7 @@ O workflow [.github/workflows/pages.yml](.github/workflows/pages.yml) executa li
 - Em Settings → Pages do repositório, selecione **Source: GitHub Actions** (a ativação pelo CLI já faz isso).
 - A exportação estática só é ativada quando GITHUB_PAGES=true; o desenvolvimento local (npm run dev) e o build padrão não mudam.
 - A versão publicada continua em **modo demonstração**: noindex, robots bloqueando indexação e contatos externos com confirmação. Veja [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) antes de habilitar a versão oficial.
+
+## Interações visuais
+
+O botão Conhecer usa um ícone decorativo (carro da tele-busca). Cartões e FAQ também respondem à interação. A preferência de movimento reduzido desativa os efeitos.

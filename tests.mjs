@@ -36,7 +36,23 @@ try {
     await page.screenshot({ path: join(process.env.SCREENSHOT_DIR, "mobile.png"), fullPage: true, animations: "disabled" });
     await page.setViewportSize({ width: 1440, height: 900 });
   }
+  await go("/");
+  const animationName = locator =>
+    locator.evaluate(element => getComputedStyle(element).animationName);
+  const icon = page.locator(".hero .theme-icon");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await icon.hover();
+  assert.equal(await animationName(icon), "theme-gesture");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(await animationName(icon), "none");
+
   await go(route);
+  const card = page.locator(".offer-card").first();
+  await card.locator("a.text-link").focus();
+  const cardIcon = card.locator(".offer-icon svg");
+  assert.equal(await animationName(cardIcon), "none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  assert.equal(await animationName(cardIcon), "theme-gesture");
   const count = await page.locator("article").count();
   assert(count >= 2, "expected business-specific offers");
   const detailPaths = await page.locator("article a.text-link").evaluateAll(links => links.map(link => link.getAttribute("href")));
@@ -95,6 +111,10 @@ try {
   if ((await contact.getAttribute("data-href")).startsWith("https:")) assert((await contact.getAttribute("data-href")).includes("text="));
   await page.locator("summary").first().click();
   assert(await page.locator("details[open] p").first().isVisible());
+  const answer = page.locator("details[open] p").first();
+  assert.equal(await animationName(answer), "answer-in");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(await animationName(answer), "none");
   assert.deepEqual(errors, [], "browser JS errors");
   console.log("PASS", paths.length, "páginas ·", targets.size, "links internos · 5 larguras · filtros · menu · contato cancelado · FAQ");
 } finally {

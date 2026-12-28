@@ -77,3 +77,10 @@ Auditoria em 390 px: nenhum alvo interativo visível abaixo de 44 px e nenhum te
 
 1. Localmente: npm ci e npm run build; em outro terminal, npm start; depois npx playwright install chromium e npm test (BASE_URL padrão http://localhost:3000).
 2. Contra o GitHub Pages (PowerShell): $env:BASE_URL="https://porcherm.github.io"; $env:BASE_PATH="/amigo-cao"; npm test
+
+## Interações · 28/12/2026
+
+- Após npm ci, passaram npm run lint, npm run typecheck, npm run build e npm test. A exportação estática usou GITHUB_PAGES=true e NEXT_PUBLIC_BASE_PATH=/amigo-cao.
+- Chrome via Playwright em Windows, com servidor local da pasta out. Verificadas 7 páginas em 320, 375, 768, 1024 e 1440 px, links internos, filtros, menu, FAQ e cancelamento da confirmação de contato em demonstração.
+- Conferidos os nomes das animações no botão Conhecer, no cartão com foco e na resposta aberta, inclusive com movimento reduzido. Sem teste em aparelho físico ou Safari.
+- [Site publicado](https://porcherm.github.io/amigo-cao/) verificado separadamente. Home, listagem, sobre, contato e CSS acessíveis. [GitHub Pages](https://github.com/porcherm/amigo-cao/actions/runs/51237852743) concluiu com sucesso para a0003a60 da main. Essa verificação antecede a publicação dos efeitos locais.

@@ -1156,3 +1156,44 @@ figcaption {
     left: -3rem;
   }
 }
+
+/* carro da tele-busca */
+.theme-icon {
+  flex: none;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes theme-gesture {
+    32% { transform: translateX(-5px); }
+    66% { transform: translateX(3px); }
+  }
+
+  @keyframes answer-in {
+    from { opacity: .65; transform: translateY(-4px); }
+  }
+
+  .hero .btn:is(:focus-visible, :active) .theme-icon,
+  .offer-card:is(:focus-within, :active) .offer-icon svg {
+    animation: theme-gesture 480ms ease-in-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hero .btn:hover .theme-icon,
+    .offer-card:hover .offer-icon svg {
+      animation: theme-gesture 480ms ease-in-out;
+    }
+  }
+
+  .btn:active {
+    transform: scale(.97);
+  }
+
+  details[open] > p {
+    animation: answer-in 180ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover { transform: none; }
+}

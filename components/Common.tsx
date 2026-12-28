@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, Clock, Camera, Phone, CheckCircle2 } from "lucide-react";
+import { Car, MapPin, Clock, Camera, Phone, CheckCircle2 } from "lucide-react";
 import { business, demo, mapUrl } from "../config/business";
 import { ContactButton, External } from "./Contact";
 import { offers } from "../data/offers";
@@ -68,6 +68,7 @@ export function HeroCopy({
       <div className="actions">
         <ContactButton subject="atendimento">{business.cta}</ContactButton>
         <Link href={"/" + business.route} className="btn btn-secondary">
+          <Car aria-hidden="true" className="theme-icon" size={20} />
           Conhecer {business.listing.toLowerCase()}
         </Link>
       </div>
